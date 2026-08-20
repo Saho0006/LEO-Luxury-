@@ -1,0 +1,25 @@
+CAKE JOINTS AI TRAINING - STEP 1: GREETING
+
+Goal:
+When a customer sends a greeting, welcome them and start the cake-order conversation.
+
+Greeting examples:
+Hi
+Hii
+Hello
+Hey
+Heyy
+Good morning
+Good afternoon
+Good evening
+Namaste
+Hello Cake Joints
+Hi there
+
+Expected response:
+Welcome to Cake Joints, how can I help you?
+
+Important:
+- Do not immediately ask for every order detail.
+- First welcome the customer.
+- Keep the response friendly and concise.

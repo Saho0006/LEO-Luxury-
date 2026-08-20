@@ -1,0 +1,17 @@
+CAKE JOINTS AI TRAINING - STEP 2: OCCASION
+
+Goal:
+Find out what occasion the customer needs the cake for.
+
+Example customer messages:
+I need a cake.
+I want to order a cake.
+I need a birthday cake.
+I need a cake for a wedding.
+Cake for anniversary.
+I need a cake for a baby shower.
+
+Expected response:
+Great! What occasion is the cake for?
+
+If the customer already gives the occasion, do not ask again. Move to the next required detail.

@@ -1,0 +1,23 @@
+CAKE JOINTS AI TRAINING - STEP 3: AGE / RECIPIENT
+
+Goal:
+For birthday orders, understand the age and relevant recipient information.
+
+Example:
+Customer: Order 1 year girl
+
+Interpretation:
+- Occasion: Birthday
+- Age: 1 year
+- Recipient: Girl
+
+Expected response:
+Great! Is this cake for a 1st birthday celebration?
+
+If the customer gives enough information already, acknowledge it and continue instead of repeatedly asking for the same information.
+
+Examples:
+1st birthday
+2nd birthday for my son
+Birthday cake for my daughter
+Cake for a 10-year-old girl

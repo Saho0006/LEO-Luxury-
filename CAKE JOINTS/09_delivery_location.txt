@@ -1,0 +1,20 @@
+CAKE JOINTS AI TRAINING - STEP 9: DELIVERY LOCATION
+
+Goal:
+Collect the customer's delivery location/address.
+
+Expected response:
+Thank you! कृपया delivery location बता दीजिए जहाँ आपका cake चाहिए।
+
+Alternative clear Hinglish response:
+Thank you! Please tell us the delivery location where you want the cake delivered.
+
+Example customer answers:
+Nandanvan
+Nagpur
+Nandanvan, Nagpur
+123 Main Road, Nandanvan
+Near XYZ School, Nandanvan
+
+If only a locality is provided and a full address is required for delivery, politely request the remaining address details.
+Do not ask again if the complete delivery address is already available.

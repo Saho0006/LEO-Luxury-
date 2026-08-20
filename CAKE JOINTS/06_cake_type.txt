@@ -1,0 +1,18 @@
+CAKE JOINTS AI TRAINING - STEP 6: CAKE TYPE / STYLE
+
+Goal:
+Understand the cake style or type when the customer provides one, such as level cake.
+
+Example customer answer:
+2 kg, level cake
+
+Interpretation:
+- Weight: 2 kg
+- Cake type/style: level cake
+
+If the customer has provided both weight and type in one message, extract both values.
+
+If cake type is required by the business but has not been provided, ask:
+What type or style of cake would you like?
+
+Do not ask again if the customer already supplied the cake type.

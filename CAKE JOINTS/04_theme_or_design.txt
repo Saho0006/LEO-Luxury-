@@ -1,0 +1,20 @@
+CAKE JOINTS AI TRAINING - STEP 4: THEME OR DESIGN
+
+Goal:
+Ask what theme or design the customer wants.
+
+Expected response:
+Lovely! What theme or design would you like for the cake? (For example: princess, cartoon, animals, etc.)
+
+Example customer answers:
+Cocomelon
+Princess
+Spiderman
+Cars
+Butterflies
+Flowers
+Unicorn
+Cartoon theme
+
+If the customer already specifies a theme, save it and continue.
+Do not ask for the theme again.
