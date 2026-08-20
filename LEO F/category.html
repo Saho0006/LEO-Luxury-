@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   LEO &mdash; Curated Collection
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+  <link href="legal_shared.css" rel="stylesheet"/>
+  <style>
+   @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+:root{--cat-font:"Cormorant Garamond","Times New Roman",serif}
+body.category-page{background:#090909;color:#f5ead9;font-family:var(--cat-font);min-height:100vh}
+.category-shell{padding:118px 0 90px;position:relative;overflow:hidden}
+.category-shell:before{content:"";position:absolute;inset:-20% -10% auto;height:680px;background:radial-gradient(circle at 50% 0,rgba(214,164,88,.13),transparent 62%);pointer-events:none}
+.category-back{display:inline-flex;align-items:center;gap:9px;color:#caa45e;text-decoration:none;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;border:1px solid rgba(202,164,94,.28);padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.025);transition:.25s}
+.category-back:hover{border-color:rgba(202,164,94,.65);transform:translateX(-2px)}
+.category-hero{max-width:900px;margin:44px auto 0;text-align:center;position:relative}
+.category-kicker{font-size:11px;letter-spacing:4px;color:#c9a15f;font-weight:700}
+.category-hero h1{font-size:clamp(60px,9vw,112px);line-height:.9;font-weight:500;margin:16px 0 20px;color:#f0d4a3}
+.category-hero p{max-width:650px;margin:0 auto;color:#a9a09a;font-size:17px;line-height:1.7}
+.category-hero-bottle{width:76px;height:104px;margin:38px auto 8px;position:relative;border-radius:18px 18px 23px 23px;box-shadow:0 25px 55px rgba(0,0,0,.6),inset 7px 0 13px rgba(255,255,255,.12),inset -7px 0 13px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.16)}
+.category-hero-bottle:before{content:"";position:absolute;width:32px;height:20px;top:-18px;left:50%;transform:translateX(-50%);border-radius:6px 6px 3px 3px;background:linear-gradient(90deg,#111,#777,#111);border:1px solid rgba(255,255,255,.16)}
+.category-hero-bottle:after{content:"LEO";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:Georgia,serif;font-size:10px;letter-spacing:2px;color:#e8c986;border:1px solid rgba(226,195,135,.6);padding:8px 9px;border-radius:5px;background:rgba(0,0,0,.25)}
+.category-content{margin-top:70px;position:relative}
+.category-products-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px;border-bottom:1px solid rgba(202,164,94,.2);padding-bottom:18px}
+.category-products-head h2{margin:0;font-size:34px;font-weight:500;color:#f0d4a3}
+.category-count{color:#9d9287;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.category-products{margin-top:0}
+@media(max-width:600px){.category-shell{padding-top:95px}.category-hero{margin-top:34px}.category-hero h1{font-size:62px}.category-hero p{font-size:15px}.category-content{margin-top:52px}.category-products-head{align-items:flex-start}.category-products-head h2{font-size:27px}.category-count{font-size:9px}}
+  </style>
+ </head>
+ <body class="category-page">
+  <nav class="navbar">
+   <a class="brand" href="index.html">
+    <img alt="LEO Lion Logo" class="brand-logo" src="leo-logo.png"/>
+    <span class="brand-wordmark">
+     LEO
+    </span>
+   </a>
+   <div class="nav-actions">
+    <a aria-label="Cart" class="nav-icon" href="cart.html">
+     🛒
+     <span class="cart-count">
+      0
+     </span>
+    </a>
+    <button aria-label="Login / Account" class="nav-icon user-login-btn" id="userLoginBtn">
+     <span aria-hidden="true" class="user-icon">
+     </span>
+    </button>
+   </div>
+  </nav>
+  <main class="category-shell">
+   <div class="container">
+    <a class="category-back" href="index.html#discover">
+     &larr; Back to collections
+    </a>
+    <section class="category-hero">
+     <div class="category-kicker" id="categoryKicker">
+     </div>
+     <h1 id="categoryTitle">
+     </h1>
+     <p id="categorySubtitle">
+     </p>
+     <div aria-hidden="true" class="category-hero-bottle" id="categoryBottle">
+     </div>
+    </section>
+    <section class="category-content">
+     <div class="category-products-head">
+      <h2>
+       Explore the collection
+      </h2>
+      <span class="category-count" id="categoryCount">
+      </span>
+     </div>
+     <div class="products category-products" id="categoryProductGrid">
+     </div>
+    </section>
+   </div>
+  </main>
+  <footer class="leo-footer">
+   <div class="container">
+    <div class="leo-footer-shell">
+     <div class="leo-footer-grid">
+      <div>
+       <h4>
+        WHY LEO
+       </h4>
+       <a href="index.html#about">
+        Premium Quality
+       </a>
+       <a href="index.html#collection">
+        Wide Variety
+       </a>
+       <a href="index.html#reviews">
+        Customer Reviews
+       </a>
+      </div>
+      <div>
+       <h4>
+        EXPLORE
+       </h4>
+       <a href="index.html">
+        Home
+       </a>
+       <a href="index.html#discover">
+        Collections
+       </a>
+       <a href="index.html#contact">
+        Contact Us
+       </a>
+      </div>
+      <div>
+       <h4>
+        SHOP
+       </h4>
+       <a href="category.html?category=best-sellers">
+        Best Sellers
+       </a>
+       <a href="category.html?category=mens">
+        Mens
+       </a>
+       <a href="category.html?category=womens">
+        Womens
+       </a>
+       <a href="category.html?category=celebrity">
+        Celebrity
+       </a>
+      </div>
+     </div>
+     <div class="leo-footer-highlight">
+      <span>
+       LEO
+      </span>
+      <p>
+       Luxury fragrances inspired by the world's most loved scent profiles.
+      </p>
+      <div>
+       <a class="back-to-leo" href="index.html">
+        <span class="back-arrow">
+         &larr;
+        </span>
+        <span>
+         <small>
+          RETURN TO
+         </small>
+         Back to LEO
+        </span>
+        <span class="back-arrow">
+         ✦
+        </span>
+       </a>
+       <div aria-label="Legal and accessibility information" class="leo-legal-links">
+        <a href="privacy.html">
+         Privacy Policy
+        </a>
+        <a href="terms.html">
+         Terms &amp; Conditions
+        </a>
+        <a href="cookie-policy.html">
+         Cookie Policy
+        </a>
+        <a href="disclaimer.html">
+         Disclaimers
+        </a>
+        <a href="accessibility.html">
+         Accessibility
+        </a>
+        <a href="index.html#contact">
+         Contact
+        </a>
+       </div>
+      </div>
+     </div>
+     <div class="copyright leo-footer-bottom">
+      <span>
+       &copy; 2026 LEO The Luxury Perfumes.
+      </span>
+      <span>
+       Smell Luxury. Feel LEO.
+      </span>
+      <span>
+       Nagpur, Maharashtra &middot; 440022
+      </span>
+     </div>
+    </div>
+   </div>
+  </footer>
+  <script src="common.js">
+  </script>
+  <script src="index.js">
+  </script>
+  <script src="category.js">
+  </script>
+  <script src="legal.js">
+  </script>
+ </body>
+</html>

@@ -1,0 +1,13 @@
+LEO PRODUCT PHOTOS
+==================
+Add transparent product photos using the exact product ID filename, for example:
+
+guilty.png
+bamboo.png
+imagination.png
+khamrah.png
+aventus.png
+
+Every catalogue item uses perfume-bottles/<product-id>.png. If a photo is missing, the animated LEO bottle is used automatically.
+
+The catalogue names and prices were updated from the three LEO catalogue/about images supplied in the conversation. Headings without a specific product name/price were not invented as paid products.

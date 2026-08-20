@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   LEO &mdash; The Luxury Perfume
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+  <link href="legal_shared.css" rel="stylesheet"/>
+  <style id="leo-review-footer-fix">
+   /* LEO review/footer refinement */
+.review-carousel,
+.reviews-carousel,
+#reviews-carousel,
+.review-track {
+  position:relative;
+}
+.review-carousel .review-card,
+.reviews-carousel .review-card,
+#reviews-carousel .review-card,
+.review-card {
+  margin-left:auto;
+  margin-right:auto;
+}
+.review-carousel,
+.reviews-carousel,
+#reviews-carousel {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.review-carousel .review-track,
+.reviews-carousel .review-track,
+#reviews-carousel .review-track {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.review-card.active,
+.review-card.is-active,
+.review-card.selected {
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
+#back-to-leo,
+.back-to-leo,
+.backToLeo {
+  background: linear-gradient(135deg, #0f0f0f, #1c1710) !important;
+  color:#f1d18a !important;
+  border-color:rgba(241,209,138,.55) !important;
+}
+#back-to-leo *,
+.back-to-leo *,
+.backToLeo * {
+  color:#f1d18a !important;
+}
+/* Do not allow review animation controls to navigate away or jump to an anchor. */
+.review-carousel a,
+.reviews-carousel a,
+#reviews-carousel a {
+  scroll-behavior:auto;
+}
+  </style>
+  <style id="leo-light-back-to-leo">
+   /* Light luxury Back to LEO section */
+#back-to-leo,
+.back-to-leo,
+.backToLeo,
+.back-leo-section,
+[data-section="back-to-leo"] {
+  background: linear-gradient(135deg, #fffdf7 0%, #f7f0df 52%, #fffaf0 100%) !important;
+  color: #5a4630 !important;
+  border-color: rgba(177, 139, 70, .35) !important;
+  box-shadow: 0 18px 50px rgba(95, 73, 35, .10) !important;
+}
+#back-to-leo h1,
+#back-to-leo h2,
+#back-to-leo h3,
+#back-to-leo p,
+#back-to-leo span,
+.back-to-leo h1,
+.back-to-leo h2,
+.back-to-leo h3,
+.back-to-leo p,
+.back-to-leo span,
+.backToLeo h1,
+.backToLeo h2,
+.backToLeo h3,
+.backToLeo p,
+.backToLeo span {
+  color: #5a4630 !important;
+}
+#back-to-leo a,
+.back-to-leo a,
+.backToLeo a {
+  color: #9a7435 !important;
+}
+#back-to-leo button,
+.back-to-leo button,
+.backToLeo button {
+  background: rgba(255,255,255,.72) !important;
+  color: #6b512b !important;
+  border: 1px solid rgba(177,139,70,.45) !important;
+}
+  </style>
+  <style id="leo-royal-typography">
+   /* LEO Royal Typography */
+:root{
+  --leo-royal-font: "Cormorant Garamond", "Bodoni 72", "Didot", "Times New Roman", serif;
+  --leo-body-font: "Cormorant Garamond", "Times New Roman", serif;
+  --leo-dark-text: #3b2a1c;
+}
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+
+body, body * {
+  font-family: var(--leo-body-font);
+}
+h1,h2,h3,h4,h5,h6,
+.logo, .brand, .nav-logo,
+.hero-title, .hero-subtitle,
+button, .btn,
+.section-title, .section-subtitle,
+.product-title, .price,
+.footer-title, .footer-text,
+.review-card, .review-card * {
+  font-family: var(--leo-royal-font);
+}
+
+/* Dark, readable text at the bottom of the page */
+footer, .footer, .site-footer,
+.bottom-section, .bottom-footer,
+.back-to-leo, #back-to-leo, .backToLeo {
+  color: var(--leo-dark-text) !important;
+}
+footer *, .footer *, .site-footer *,
+.bottom-section *, .bottom-footer *,
+.back-to-leo *, #back-to-leo *, .backToLeo * {
+  color: var(--leo-dark-text) !important;
+}
+
+/* Dark text inside review cards, including first and last cards */
+.review-card,
+.reviews-card,
+[data-review-card],
+.review-card *,
+.reviews-card *,
+[data-review-card] * {
+  color: var(--leo-dark-text) !important;
+}
+.review-card .stars,
+.reviews-card .stars,
+[data-review-card] .stars {
+  color: #9a7435 !important;
+}
+  </style>
+ </head>
+ <body>
+  <div aria-hidden="true" class="leo-search-backdrop" id="leoSearchBackdrop">
+  </div>
+  <nav class="navbar">
+   <a class="brand" href="index.html">
+    <img alt="LEO Lion Logo" class="brand-logo" src="leo-logo.png"/>
+    <span class="brand-wordmark">
+     LEO
+    </span>
+   </a>
+   <div class="nav-actions">
+    <button aria-label="Search" class="nav-icon" id="searchBtn">
+     <svg aria-hidden="true" class="search-glyph" viewbox="0 0 24 24">
+      <circle cx="11" cy="11" r="6.5">
+      </circle>
+      <path d="M16 16l5 5">
+      </path>
+     </svg>
+    </button>
+    <a aria-label="Cart" class="nav-icon" href="cart.html">
+     🛒
+     <span class="cart-count">
+      0
+     </span>
+    </a>
+    <button aria-label="Login / Account" class="nav-icon user-login-btn" id="userLoginBtn">
+     <span aria-hidden="true" class="user-icon">
+     </span>
+    </button>
+    <button aria-expanded="false" aria-label="Open menu" class="nav-icon mobile-menu-btn" id="mobileMenuBtn">
+     <span aria-hidden="true" class="hamburger-icon">
+      <i>
+      </i>
+      <i>
+      </i>
+      <i>
+      </i>
+     </span>
+    </button>
+   </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+   <a href="index.html">
+    Home
+   </a>
+   <a href="#about">
+    About Us
+   </a>
+   <a href="#collection">
+    Collection
+   </a>
+   <a href="#">
+    Reviews
+   </a>
+   <a href="#contact">
+    Contact
+   </a>
+  </div>
+  <div aria-hidden="true" class="menu-backdrop" id="menuBackdrop">
+  </div>
+  <main>
+   <section class="hero container">
+    <div class="hero-copy">
+     <div class="eyebrow">
+      The Art Of Luxury
+     </div>
+     <h1>
+      Wear Your
+      <span class="gradient">
+       Presence.
+      </span>
+     </h1>
+     <p>
+      LEO creates extraordinary fragrances for those who refuse to be ordinary. Rare ingredients, modern craftsmanship and a signature that stays long after you leave.
+     </p>
+     <div class="actions">
+      <a class="btn primary" href="#collection">
+       <span>
+        Explore Collection &rarr;
+       </span>
+      </a>
+      <a class="btn secondary" href="#about">
+       <span>
+        Discover LEO
+       </span>
+      </a>
+     </div>
+    </div>
+    <div class="hero-art">
+     <div aria-label="LEO luxury fragrance showcase" class="hero-video-frame">
+      <div class="hero-video-inner">
+       <video aria-label="LEO luxury fragrance showcase video" autoplay="" class="hero-video" disablepictureinpicture="" loop="" muted="" playsinline="" preload="auto" webkit-playsinline="">
+        <source src="assets/leo-hero-video.mp4" type="video/mp4"/>
+       </video>
+       <div aria-hidden="true" class="hero-video-shade">
+       </div>
+       <canvas aria-hidden="true" class="hero-starfall" id="heroStarfall">
+       </canvas>
+       <img alt="LEO Luxury logo" class="hero-video-logo" src="assets/leo-lion-logo-transparent.png"/>
+      </div>
+     </div>
+    </div>
+   </section>
+   <div class="marquee">
+    <div class="track">
+     <span>
+      LEO
+      <b>
+       ✦
+      </b>
+      LUXURY
+     </span>
+     <span>
+      RARE
+      <b>
+       ✦
+      </b>
+      ESSENCE
+     </span>
+     <span>
+      TIMELESS
+      <b>
+       ✦
+      </b>
+      ELEGANCE
+     </span>
+     <span>
+      LEO
+      <b>
+       ✦
+      </b>
+      LUXURY
+     </span>
+     <span>
+      RARE
+      <b>
+       ✦
+      </b>
+      ESSENCE
+     </span>
+     <span>
+      TIMELESS
+      <b>
+       ✦
+      </b>
+      ELEGANCE
+     </span>
+    </div>
+   </div>
+   <section class="section container reveal leo-about-section" id="about">
+    <div class="section-head">
+     <div class="tag">
+      About LEO
+     </div>
+     <h2>
+      Smell Luxury. Feel LEO.
+     </h2>
+     <p>
+      LEO The Luxury Perfumes is more than a fragrance brand &mdash; it is an emotion. We believe every scent has the power to define personality, create memories and leave a lasting impression.
+     </p>
+    </div>
+    <div aria-label="About LEO information carousel" class="leo-about-carousel" id="leoAboutCarousel">
+     <div class="leo-about-track" id="leoAboutTrack">
+      <article class="leo-about-slide">
+       <div class="leo-about-slide-number">
+        01
+       </div>
+       <div class="about-kicker">
+        Who We Are
+       </div>
+       <h3>
+        Passion, perfection &amp; purpose.
+       </h3>
+       <p>
+        LEO The Luxury Perfumes is a brand built on passion, perfection and purpose. We are a team of fragrance lovers dedicated to bringing you premium-quality inspired perfumes crafted from the best ingredients.
+       </p>
+       <p>
+        Every bottle we create is a blend of luxury, art and emotion.
+       </p>
+      </article>
+      <article class="leo-about-slide">
+       <div class="leo-about-slide-number">
+        02
+       </div>
+       <div class="about-kicker">
+        Our Vision
+       </div>
+       <h3>
+        Trusted. Admired. Unforgettable.
+       </h3>
+       <p>
+        To become India's most trusted and admired perfume brand, known for our quality, honesty and luxury experience.
+       </p>
+       <div class="leo-about-highlight">
+        A refined fragrance experience built on quality, honesty and luxury.
+       </div>
+      </article>
+      <article class="leo-about-slide">
+       <div class="leo-about-slide-number">
+        03
+       </div>
+       <div class="about-kicker">
+        Our Mission
+       </div>
+       <h3>
+        Luxury within reach.
+       </h3>
+       <p>
+        To deliver high-quality inspired fragrances that everyone can enjoy without compromising on the feeling of luxury.
+       </p>
+       <div class="leo-about-highlight">
+        Inspired luxury, crafted for everyday confidence.
+       </div>
+      </article>
+      <article class="leo-about-slide">
+       <div class="leo-about-slide-number">
+        04
+       </div>
+       <div class="about-kicker">
+        Premium Quality
+       </div>
+       <h3>
+        Made to last.
+       </h3>
+       <p>
+        Made with high-quality ingredients for long-lasting fragrances that stay with you through your day.
+       </p>
+       <div class="leo-about-highlight">
+        Premium quality &bull; Long-lasting performance
+       </div>
+      </article>
+      <article class="leo-about-slide">
+       <div class="leo-about-slide-number">
+        05
+       </div>
+       <div class="about-kicker">
+        Wide Variety
+       </div>
+       <h3>
+        250+ inspired fragrances.
+       </h3>
+       <p>
+        A wide collection designed to match different personalities, moods, styles and occasions.
+       </p>
+       <div class="leo-about-highlight">
+        One collection. Countless moods.
+       </div>
+      </article>
+      <article class="leo-about-slide">
+       <div class="leo-about-slide-number">
+        06
+       </div>
+       <div class="about-kicker">
+        High Oil Concentration
+       </div>
+       <h3>
+        Stay memorable.
+       </h3>
+       <p>
+        Our fragrances are designed for strong, lasting performance from day to night, helping your signature scent stay with you.
+       </p>
+       <div class="leo-about-highlight">
+        Wear your mood. Leave an impression.
+       </div>
+      </article>
+      <article class="leo-about-slide">
+       <div class="leo-about-slide-number">
+        07
+       </div>
+       <div class="about-kicker">
+        Customer Satisfaction
+       </div>
+       <h3>
+        Your trust comes first.
+       </h3>
+       <p>
+        Your trust and happiness are our top priority. We aim to make every fragrance experience comfortable, personal and memorable.
+       </p>
+       <div class="leo-about-highlight">
+        Your happiness is part of the LEO experience.
+       </div>
+      </article>
+     </div>
+     <button aria-label="Previous About LEO card" class="leo-about-arrow leo-about-prev" id="leoAboutPrev" type="button">
+      &lsaquo;
+     </button>
+     <button aria-label="Next About LEO card" class="leo-about-arrow leo-about-next" id="leoAboutNext" type="button">
+      &rsaquo;
+     </button>
+    </div>
+    <div class="leo-about-controls">
+     <div aria-label="Choose About LEO card" class="leo-about-dots" id="leoAboutDots">
+     </div>
+    </div>
+    <div class="about-promise">
+     <div>
+      <span class="promise-icon">
+       ✦
+      </span>
+      <strong>
+       Premium Quality
+      </strong>
+      <p>
+       Made with high-quality ingredients for long-lasting fragrances.
+      </p>
+     </div>
+     <div>
+      <span class="promise-icon">
+       ◇
+      </span>
+      <strong>
+       Wide Variety
+      </strong>
+      <p>
+       250+ inspired fragrances to match every mood.
+      </p>
+     </div>
+     <div>
+      <span class="promise-icon">
+       ♢
+      </span>
+      <strong>
+       High Oil Concentration
+      </strong>
+      <p>
+       Long-lasting performance that stays with you from day to night.
+      </p>
+     </div>
+     <div>
+      <span class="promise-icon">
+       ✧
+      </span>
+      <strong>
+       Perfect For Every Occasion
+      </strong>
+      <p>
+       From daily wear to special moments, find the perfect scent for you.
+      </p>
+     </div>
+     <div>
+      <span class="promise-icon">
+       &checkmark;
+      </span>
+      <strong>
+       Customer Satisfaction
+      </strong>
+      <p>
+       Your trust and happiness are our top priority.
+      </p>
+     </div>
+    </div>
+   </section>
+   <section class="section container leo-discovery-section" id="discover">
+    <div class="section-head">
+     <div class="tag">
+      Curated For You
+     </div>
+     <h2>
+      Shop By Signature.
+     </h2>
+     <p>
+      Choose a collection to discover 10 hand-picked fragrances. Each fragrance belongs to one collection only, so you will never see the same perfume repeated across these four choices.
+     </p>
+    </div>
+    <div aria-label="Perfume categories" class="leo-category-grid" id="leoCategoryGrid">
+     <a class="leo-category-card" data-category="best-sellers" href="category.html?category=best-sellers">
+      <span aria-hidden="true" class="leo-category-bottle bottle-best">
+       <i>
+       </i>
+       <b>
+        LEO
+       </b>
+      </span>
+      <span class="leo-category-copy">
+       <small>
+        01 &middot; CURATED PICKS
+       </small>
+       <strong>
+        Best Sellers
+       </strong>
+       <em>
+        Most-loved signatures
+       </em>
+      </span>
+      <span aria-hidden="true" class="leo-category-arrow">
+       &rarr;
+      </span>
+     </a>
+     <a class="leo-category-card" data-category="mens" href="category.html?category=mens">
+      <span aria-hidden="true" class="leo-category-bottle bottle-men">
+       <i>
+       </i>
+       <b>
+        LEO
+       </b>
+      </span>
+      <span class="leo-category-copy">
+       <small>
+        02 &middot; FOR HIM
+       </small>
+       <strong>
+        Mens
+       </strong>
+       <em>
+        Bold &amp; confident scents
+       </em>
+      </span>
+      <span aria-hidden="true" class="leo-category-arrow">
+       &rarr;
+      </span>
+     </a>
+     <a class="leo-category-card" data-category="womens" href="category.html?category=womens">
+      <span aria-hidden="true" class="leo-category-bottle bottle-women">
+       <i>
+       </i>
+       <b>
+        LEO
+       </b>
+      </span>
+      <span class="leo-category-copy">
+       <small>
+        03 &middot; FOR HER
+       </small>
+       <strong>
+        Womens
+       </strong>
+       <em>
+        Elegant &amp; captivating scents
+       </em>
+      </span>
+      <span aria-hidden="true" class="leo-category-arrow">
+       &rarr;
+      </span>
+     </a>
+     <a class="leo-category-card" data-category="celebrity" href="category.html?category=celebrity">
+      <span aria-hidden="true" class="leo-category-bottle bottle-celebrity">
+       <i>
+       </i>
+       <b>
+        LEO
+       </b>
+      </span>
+      <span class="leo-category-copy">
+       <small>
+        04 &middot; ICONIC CHOICES
+       </small>
+       <strong>
+        Celebrity
+       </strong>
+       <em>
+        Star-inspired favourites
+       </em>
+      </span>
+      <span aria-hidden="true" class="leo-category-arrow">
+       &rarr;
+      </span>
+     </a>
+    </div>
+   </section>
+   <section class="section container" id="collection">
+    <div class="section-head">
+     <div class="tag">
+      Featured Collection
+     </div>
+     <h2>
+      Find Your Signature.
+     </h2>
+     <p>
+      Our featured fragrances and prices are taken directly from the LEO catalogue you provided.
+     </p>
+    </div>
+    <div class="products" id="productGrid">
+    </div>
+    <div style="text-align:center;margin-top:28px">
+     <span class="eyebrow">
+      20 featured fragrances + 40 inspired brand collections
+     </span>
+    </div>
+   </section>
+   <section class="section container reveal" id="contact">
+    <div class="section-head">
+     <div class="tag">
+      Get In Touch
+     </div>
+     <h2>
+      Speak with LEO.
+     </h2>
+     <p>
+      Need a fragrance recommendation, want to check variants, or need help with an order? Our team is ready to help.
+     </p>
+    </div>
+    <div class="contact-grid">
+     <article class="contact-card">
+      <div class="contact-icon">
+       &phone;
+      </div>
+      <h3>
+       Call Us
+      </h3>
+      <a href="tel:+919011064786">
+       9011064786
+      </a>
+      <a href="tel:+919020176871">
+       9020176871
+      </a>
+     </article>
+     <article class="contact-card">
+      <div class="contact-icon">
+       ✉
+      </div>
+      <h3>
+       Email &amp; Instagram
+      </h3>
+      <a href="mailto:leotheluxuryperfumes@gmail.com">
+       leotheluxuryperfumes@gmail.com
+      </a>
+      <a href="https://www.instagram.com/leo.theluxuryperfumes/" rel="noopener" target="_blank">
+       @leo.theluxuryperfumes
+      </a>
+     </article>
+     <article class="contact-card">
+      <div class="contact-icon">
+       &target;
+      </div>
+      <h3>
+       Visit Us
+      </h3>
+      <p>
+       Gopal Nagar 1st Bus Stop,
+       <br/>
+       Near IT Park,
+       <br/>
+       Nagpur, Maharashtra 440022
+      </p>
+     </article>
+    </div>
+   </section>
+   <section class="cta container reveal">
+    <div class="tag">
+     Your Signature Awaits
+    </div>
+    <h2>
+     Become unforgettable.
+    </h2>
+    <p>
+     Find the scent that becomes your signature. Step into the world of LEO.
+    </p>
+    <a class="btn primary" href="#collection">
+     Shop LEO &rarr;
+    </a>
+   </section>
+  </main>
+  <section class="section container reveal" id="reviews">
+   <div class="section-head">
+    <div class="tag">
+     Loved By Thousands
+    </div>
+    <h2>
+     Rated Excellent on Google.
+    </h2>
+    <p>
+     Real feedback from LEO customers.
+     <strong>
+      5.0 &starf;&starf;&starf;&starf;&starf;
+     </strong>
+     based on 200+ reviews.
+    </p>
+   </div>
+   <div class="review-summary">
+    <div class="review-score">
+     5.0
+    </div>
+    <div>
+     <div class="stars">
+      &starf;&starf;&starf;&starf;&starf;
+     </div>
+     <div class="review-label">
+      Google customer rating
+     </div>
+    </div>
+    <div class="review-count">
+     200+ Reviews
+    </div>
+   </div>
+   <div class="reviews-grid" id="reviewCarousel">
+    <article class="review-card">
+     <div class="review-person">
+      <span class="review-avatar">
+       S
+      </span>
+      <div>
+       <strong>
+        Sharvari Lohakare
+       </strong>
+       <span>
+        Google Review
+       </span>
+      </div>
+     </div>
+     <p>
+      &ldquo;One stop shop for all the perfumes you have seen on the internet and cannot decide which one to go for. They have a wide range of all the perfumes and customise everything as per your taste. I am extremely happy with my purchase and cannot wait to shop again. Thank you!&rdquo;
+     </p>
+    </article>
+    <article class="review-card">
+     <div class="review-person">
+      <span class="review-avatar">
+       A
+      </span>
+      <div>
+       <strong>
+        Abhay Thawkar
+       </strong>
+       <span>
+        Google Review
+       </span>
+      </div>
+     </div>
+     <p>
+      &ldquo;Prathmesh bhai is one of the best person caring the knowledge of perfumery. He is gem of industry. I am using their perfumes last 1 year, no regrets. Thank you.&rdquo;
+     </p>
+    </article>
+    <article class="review-card">
+     <div class="review-person">
+      <span class="review-avatar">
+       P
+      </span>
+      <div>
+       <strong>
+        Prajwal Dwivedi
+       </strong>
+       <span>
+        Google Review
+       </span>
+      </div>
+     </div>
+     <p>
+      &ldquo;Excellent experience, both the owners are knowledgeable and humble, got treated very nicely. About the perfume, the way they prepare the same is very professional. The smell is immaculate, extremely close to the original and you get it for a fraction of the actual price, very value for money product. Ill buy more from the future.&rdquo;
+     </p>
+    </article>
+    <article class="review-card">
+     <div class="review-person">
+      <span class="review-avatar">
+       T
+      </span>
+      <div>
+       <strong>
+        Tejaswini Bele
+       </strong>
+       <span>
+        Google Review
+       </span>
+      </div>
+     </div>
+     <p>
+      &ldquo;They have got a wide range of fragrances. The owner is humble and co-operative. My overall experience was good.&rdquo;
+     </p>
+    </article>
+    <article class="review-card">
+     <div class="review-person">
+      <span class="review-avatar">
+       S
+      </span>
+      <div>
+       <strong>
+        Sonal Valecha
+       </strong>
+       <span>
+        Google Review
+       </span>
+      </div>
+     </div>
+     <p>
+      &ldquo;Amazing variety, longlasting perfumes must try Rasasi Hawas and many more. Highly recommended! See you again soon.&rdquo;
+     </p>
+    </article>
+   </div>
+   <div aria-label="Review carousel controls" class="review-carousel-controls">
+    <button aria-label="Previous review" class="review-arrow review-prev" type="button">
+     &lsaquo;
+    </button>
+    <div aria-label="Choose review" class="review-dots">
+    </div>
+    <button aria-label="Next review" class="review-arrow review-next" type="button">
+     &rsaquo;
+    </button>
+   </div>
+  </section>
+  <footer class="leo-footer">
+   <div class="container">
+    <div class="leo-footer-shell">
+     <div class="leo-footer-top">
+      <div class="leo-footer-brand-block">
+       <div class="leo-footer-logo-row">
+        <img alt="LEO The Luxury Perfumes" class="leo-footer-logo" src="leo-logo-gold.png"/>
+        <div>
+         <div class="footer-brand">
+          LEO
+         </div>
+         <div class="leo-footer-subtitle">
+          THE LUXURY PERFUMES
+         </div>
+        </div>
+       </div>
+       <p class="leo-footer-intro">
+        <strong>
+         Smell Luxury. Feel LEO.
+        </strong>
+        <br/>
+        LEO The Luxury Perfumes is more than a fragrance brand &mdash; it is an emotion. We create premium-quality inspired fragrances for people who want luxury, personality and lasting impressions at an affordable price.
+       </p>
+       <p class="leo-footer-intro">
+        Built on passion, perfection and purpose, every LEO fragrance is crafted to bring you a refined luxury experience with a wide variety of scents for every mood and occasion.
+       </p>
+      </div>
+      <div class="leo-footer-story">
+       <div class="footer-section-kicker">
+        ABOUT THE BRAND
+       </div>
+       <h3>
+        Passion. Perfection. Purpose.
+       </h3>
+       <p>
+        Our vision is to become one of India's most trusted and admired perfume brands, known for quality, honesty and a memorable luxury experience.
+       </p>
+       <p>
+        Our mission is to deliver high-quality inspired fragrances that everyone can enjoy without compromising on the feeling of luxury.
+       </p>
+       <div class="leo-footer-points">
+        <span>
+         ✦ Premium Quality
+        </span>
+        <span>
+         ✦ 250+ Inspired Fragrances
+        </span>
+        <span>
+         ✦ High Oil Concentration
+        </span>
+        <span>
+         ✦ Custom Blends Available
+        </span>
+       </div>
+      </div>
+     </div>
+     <div class="leo-footer-divider">
+     </div>
+     <div class="leo-footer-grid">
+      <div>
+       <h4>
+        WHY LEO
+       </h4>
+       <a href="index.html#about">
+        Premium Quality
+       </a>
+       <a href="index.html#collection">
+        Wide Variety
+       </a>
+       <a href="index.html#collection">
+        Long Lasting
+       </a>
+       <a href="index.html#reviews">
+        Customer Reviews
+       </a>
+      </div>
+      <div>
+       <h4>
+        EXPLORE
+       </h4>
+       <a href="index.html">
+        Home
+       </a>
+       <a href="index.html#about">
+        About Us
+       </a>
+       <a href="index.html#collection">
+        Collection
+       </a>
+       <a href="index.html#contact">
+        Contact Us
+       </a>
+      </div>
+      <div>
+       <h4>
+        GET IN TOUCH
+       </h4>
+       <a href="tel:+919011064786">
+        9011064786
+       </a>
+       <a href="tel:+919020176871">
+        9020176871
+       </a>
+       <a href="mailto:leotheluxuryperfumes@gmail.com">
+        leotheluxuryperfumes@gmail.com
+       </a>
+       <a href="https://www.instagram.com/leo.theluxuryperfumes/" rel="noopener" target="_blank">
+        @leo.theluxuryperfumes
+       </a>
+      </div>
+      <div>
+       <h4>
+        OUR LOCATION
+       </h4>
+       <p class="leo-footer-address">
+        Gopal Nagar 1st Bus Stop,
+        <br/>
+        Near IT Park,
+        <br/>
+        Nagpur, Maharashtra
+        <br/>
+        440022
+       </p>
+      </div>
+     </div>
+     <div class="leo-footer-highlight">
+      <span>
+       LEO
+      </span>
+      <p>
+       Luxury fragrances inspired by the world's most loved scent profiles &mdash; made to match your mood, style and presence.
+      </p>
+      <a class="back-to-leo" href="index.html">
+       <span class="back-arrow">
+        &larr;
+       </span>
+       <span>
+        <small>
+         RETURN TO
+        </small>
+        Back to LEO
+       </span>
+       <span class="back-arrow">
+        ✦
+       </span>
+      </a>
+      <div aria-label="Legal and accessibility information" class="leo-legal-links">
+       <a href="privacy.html">
+        Privacy Policy
+       </a>
+       <a href="terms.html">
+        Terms &amp; Conditions
+       </a>
+       <a href="cookie-policy.html">
+        Cookie Policy
+       </a>
+       <a href="disclaimer.html">
+        Disclaimers
+       </a>
+       <a href="accessibility.html">
+        Accessibility
+       </a>
+       <a href="index.html#contact">
+        Contact
+       </a>
+      </div>
+     </div>
+     <div class="copyright leo-footer-bottom">
+      <span>
+       &copy; 2026 LEO The Luxury Perfumes.
+      </span>
+      <span>
+       Smell Luxury. Feel LEO.
+      </span>
+      <span>
+       Nagpur, Maharashtra &middot; 440022
+      </span>
+     </div>
+    </div>
+   </div>
+  </footer>
+  <div class="nav-search" id="navSearch">
+   <input aria-label="Search LEO fragrances" id="searchInput" placeholder="Search LEO fragrances..."/>
+   <button aria-label="Close search" class="search-close" id="closeSearch">
+    &times;
+   </button>
+  </div>
+  <div class="toast">
+  </div>
+  <style>
+   @keyframes ripple{from{width:10px;height:10px;opacity:1}to{width:500px;height:500px;opacity:0}}
+  </style>
+  <style>
+   .leo-about-carousel{position:relative;width:100%;height:560px;margin-top:42px;overflow:hidden;box-sizing:border-box;touch-action:pan-y;user-select:none}
+.leo-about-track{position:relative;width:100%;height:100%;display:block}
+.leo-about-slide{position:absolute;left:50%;top:50%;width:clamp(270px,38vw,390px);height:500px;box-sizing:border-box;padding:clamp(24px,3vw,34px) clamp(22px,3.2vw,38px);border:1px solid rgba(214,164,88,.72);border-radius:clamp(20px,2.4vw,28px);background:linear-gradient(145deg,rgba(28,20,13,.96),rgba(8,13,11,.98));box-shadow:0 18px 50px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06);overflow:hidden;opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.86);transition:left .55s ease,opacity .45s ease,transform .55s ease,visibility 0s linear .55s;pointer-events:none}
+.leo-about-slide::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(224,176,99,.14),transparent 32%);pointer-events:none}
+.leo-about-slide.is-active{left:50%;opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1);z-index:3;pointer-events:auto;box-shadow:0 22px 60px rgba(0,0,0,.38),0 0 0 1px rgba(214,164,88,.16),inset 0 1px 0 rgba(255,255,255,.08)}
+.leo-about-slide.is-prev,.leo-about-slide.is-next{opacity:.55;visibility:visible;z-index:2;pointer-events:none}
+.leo-about-slide.is-prev{left:calc(50% - min(43vw,470px));transform:translate(-50%,-50%) scale(.9)}
+.leo-about-slide.is-next{left:calc(50% + min(43vw,470px));transform:translate(-50%,-50%) scale(.9)}
+.leo-about-slide-number{position:absolute;right:26px;top:18px;font-family:Georgia,serif;font-size:52px;line-height:1;color:rgba(214,164,88,.20);font-weight:500}
+.leo-about-slide .about-kicker{position:relative;z-index:1;color:#d7a75e;font-size:12px;letter-spacing:2.2px;text-transform:uppercase;margin-bottom:14px}
+.leo-about-slide h3{position:relative;z-index:1;font-family:Georgia,serif;font-size:clamp(23px,2.5vw,30px);font-weight:500;color:#f3d5a9!important;margin:0 0 14px;line-height:1.18}
+.leo-about-slide p{position:relative;z-index:1;font-size:clamp(13px,1.25vw,15px);line-height:1.8;color:#d5c4b6!important;margin:10px 0;overflow-wrap:anywhere}
+.leo-about-highlight{position:relative;z-index:1;margin-top:22px;padding:14px 16px;border-left:2px solid #d6a458;background:rgba(214,164,88,.07);color:#efd09f;font-size:13px;letter-spacing:.4px;border-radius:0 12px 12px 0}
+.leo-about-arrow{position:absolute;z-index:10;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(214,164,88,.7);background:rgba(9,12,10,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#f1d29f;font-size:34px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:transform .2s ease,background .2s ease,box-shadow .2s ease;pointer-events:auto}
+.leo-about-arrow:hover{background:rgba(214,164,88,.16);box-shadow:0 0 24px rgba(214,164,88,.18)}
+.leo-about-prev{left:12px}.leo-about-next{right:12px}.leo-about-controls{display:flex;justify-content:center;align-items:center;gap:16px;margin:6px 0 0}
+.leo-about-dots{display:flex;align-items:center;justify-content:center;gap:7px}.leo-about-dot{width:7px;height:7px;border-radius:50%;padding:0;border:1px solid rgba(214,164,88,.72);background:transparent;cursor:pointer;transition:width .25s ease,background .25s ease,box-shadow .25s ease}.leo-about-dot.is-active{width:22px;border-radius:8px;background:#d6a458;box-shadow:0 0 12px rgba(214,164,88,.35)}
+@media(max-width:700px){.leo-about-carousel{height:535px;margin-top:28px;padding:8px 0 18px}.leo-about-slide{width:min(78vw,360px);height:470px;padding:clamp(22px,6vw,28px) clamp(20px,6vw,25px);border-radius:24px}.leo-about-slide.is-prev{left:-28%}.leo-about-slide.is-next{left:128%}.leo-about-slide h3{font-size:clamp(22px,6.2vw,25px)}.leo-about-slide p{font-size:clamp(13px,3.7vw,14px);line-height:1.68}.leo-about-highlight{font-size:clamp(12px,3.3vw,13px);padding:12px 13px}.leo-about-slide-number{font-size:42px;right:18px;top:15px}.leo-about-arrow{width:40px;height:40px;font-size:29px}.leo-about-prev{left:7px}.leo-about-next{right:7px}.leo-about-controls{gap:10px;flex-wrap:wrap}.leo-about-dots{max-width:calc(100vw - 80px);overflow:hidden}.leo-about-dot{flex:0 0 auto}}
+@media(max-width:390px){.leo-about-carousel{height:515px}.leo-about-slide{width:calc(100vw - 48px);height:450px;padding:21px 18px}.leo-about-slide.is-prev{left:-35%}.leo-about-slide.is-next{left:135%}.leo-about-slide-number{font-size:36px;right:14px}.leo-about-arrow{width:36px;height:36px;font-size:26px}.leo-about-prev{left:4px}.leo-about-next{right:4px}}
+  </style>
+  <script>
+   (function () {
+  const carousel = document.getElementById('leoAboutCarousel');
+  if (!carousel) return;
+
+  const cards = Array.from(carousel.querySelectorAll('.leo-about-slide'));
+  const previous = document.getElementById('leoAboutPrev');
+  const next = document.getElementById('leoAboutNext');
+  const dotsWrap = document.getElementById('leoAboutDots');
+  if (!cards.length || !previous || !next || !dotsWrap) return;
+
+  let current = 0;
+  let timer = null;
+  let paused = false;
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  function buildDots() {
+    dotsWrap.innerHTML = '';
+    cards.forEach(function (_, i) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'leo-about-dot';
+      dot.setAttribute('aria-label', 'Show About LEO card ' + (i + 1));
+      dot.addEventListener('click', function (event) {
+        event.stopPropagation();
+        stopAuto();
+        showCard(i);
+      });
+      dotsWrap.appendChild(dot);
+    });
+  }
+
+  function showCard(index) {
+    current = (index + cards.length) % cards.length;
+
+    cards.forEach(function (card, i) {
+      card.classList.remove('is-active', 'is-prev', 'is-next');
+      if (i === current) card.classList.add('is-active');
+      else if (i === (current - 1 + cards.length) % cards.length) card.classList.add('is-prev');
+      else if (i === (current + 1) % cards.length) card.classList.add('is-next');
+    });
+
+    Array.from(dotsWrap.children).forEach(function (dot, i) {
+      dot.classList.toggle('is-active', i === current);
+    });
+  }
+
+  function stopAuto() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+    paused = true;
+  }
+
+  function startAuto() {
+    if (paused || timer) return;
+    timer = setInterval(function () {
+      showCard(current + 1);
+    }, 4200);
+  }
+
+  previous.addEventListener('click', function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+    stopAuto();
+    showCard(current - 1);
+  });
+
+  next.addEventListener('click', function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+    stopAuto();
+    showCard(current + 1);
+  });
+
+  carousel.addEventListener('touchstart', function (event) {
+    if (!event.touches.length) return;
+    stopAuto();
+    touchStartX = event.touches[0].clientX;
+    touchStartY = event.touches[0].clientY;
+  }, { passive: true });
+
+  carousel.addEventListener('touchend', function (event) {
+    if (!event.changedTouches.length) return;
+    const dx = event.changedTouches[0].clientX - touchStartX;
+    const dy = event.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      showCard(current + (dx < 0 ? 1 : -1));
+    }
+  }, { passive: true });
+
+  buildDots();
+  showCard(0);
+  startAuto();
+}());
+  </script>
+  <script src="common.js?v=20260818">
+  </script>
+  <script src="index.js?v=20260818">
+  </script>
+  <script>
+   (function () {
+  const carousel = document.getElementById('reviewCarousel');
+  if (!carousel) return;
+  const cards = Array.from(carousel.querySelectorAll('.review-card'));
+  const dots = document.querySelector('.review-dots');
+  const prev = document.querySelector('.review-prev');
+  const next = document.querySelector('.review-next');
+  let index = 0, timer = null, paused = false;
+
+  if (!cards.length || !dots || !prev || !next) return;
+  dots.innerHTML = '';
+  cards.forEach((_, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'review-dot';
+    dot.setAttribute('aria-label', 'Show review ' + (i + 1));
+    dot.addEventListener('click', () => show(i, true));
+    dots.appendChild(dot);
+  });
+
+  function centerCard(card) {
+    // Center only inside the review carousel; never scroll the whole page.
+    const left = card.offsetLeft - (carousel.clientWidth - card.offsetWidth) / 2;
+    carousel.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+  }
+  function show(i, userAction) {
+    index = (i + cards.length) % cards.length;
+    cards.forEach((card, n) => card.classList.toggle('is-active', n === index));
+    dots.querySelectorAll('.review-dot').forEach((dot,n) => dot.classList.toggle('active', n === index));
+    centerCard(cards[index]);
+    if (userAction) restart();
+  }
+  function restart(){ clearInterval(timer); timer=setInterval(() => { if(!paused) show(index+1,false); },3000); }
+  prev.addEventListener('click', e => { e.preventDefault(); show(index-1,true); });
+  next.addEventListener('click', e => { e.preventDefault(); show(index+1,true); });
+  carousel.addEventListener('pointerdown', () => { paused=true; clearInterval(timer); }, {passive:true});
+  carousel.addEventListener('pointerup', () => { paused=false; restart(); }, {passive:true});
+  carousel.addEventListener('touchstart', () => { paused=true; clearInterval(timer); }, {passive:true});
+  carousel.addEventListener('touchend', () => { paused=false; restart(); }, {passive:true});
+  window.addEventListener('resize', () => centerCard(cards[index]));
+  // Initialize state without forcing the browser to scroll to the reviews section.
+  cards.forEach((card,n) => card.classList.toggle('is-active', n === 0));
+  dots.querySelectorAll('.review-dot').forEach((dot,n) => dot.classList.toggle('active', n === 0));
+  restart();
+})();
+  </script>
+  <script>
+   (function () {
+  function keepReviewCardsOnPage() {
+    document.querySelectorAll('.review-card, .reviews-card, [data-review-card]').forEach(function(card){
+      card.addEventListener('click', function(e){
+        var link=e.target.closest('a');
+        if(link && (link.getAttribute('href')||'').match(/^#(?:reviews?|review)$/i)){
+          e.preventDefault();
+        }
+      });
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', keepReviewCardsOnPage);
+  else keepReviewCardsOnPage();
+})();
+  </script>
+  <script src="legal.js">
+  </script>
+ </body>
+</html>

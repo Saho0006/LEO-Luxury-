@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1.0" name="viewport"/>
+  <title>
+   LEO &mdash; Checkout
+  </title>
+  <link href="style.css" rel="stylesheet"/>
+  <link href="legal_shared.css" rel="stylesheet"/>
+  <style id="leo-review-footer-fix">
+   /* LEO review/footer refinement */
+.review-carousel,
+.reviews-carousel,
+#reviews-carousel,
+.review-track {
+  position:relative;
+}
+.review-carousel .review-card,
+.reviews-carousel .review-card,
+#reviews-carousel .review-card,
+.review-card {
+  margin-left:auto;
+  margin-right:auto;
+}
+.review-carousel,
+.reviews-carousel,
+#reviews-carousel {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.review-carousel .review-track,
+.reviews-carousel .review-track,
+#reviews-carousel .review-track {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.review-card.active,
+.review-card.is-active,
+.review-card.selected {
+  margin-left:auto !important;
+  margin-right:auto !important;
+}
+#back-to-leo,
+.back-to-leo,
+.backToLeo {
+  background: linear-gradient(135deg, #0f0f0f, #1c1710) !important;
+  color:#f1d18a !important;
+  border-color:rgba(241,209,138,.55) !important;
+}
+#back-to-leo *,
+.back-to-leo *,
+.backToLeo * {
+  color:#f1d18a !important;
+}
+/* Do not allow review animation controls to navigate away or jump to an anchor. */
+.review-carousel a,
+.reviews-carousel a,
+#reviews-carousel a {
+  scroll-behavior:auto;
+}
+  </style>
+  <style id="leo-light-back-to-leo">
+   /* Light luxury Back to LEO section */
+#back-to-leo,
+.back-to-leo,
+.backToLeo,
+.back-leo-section,
+[data-section="back-to-leo"] {
+  background: linear-gradient(135deg, #fffdf7 0%, #f7f0df 52%, #fffaf0 100%) !important;
+  color: #5a4630 !important;
+  border-color: rgba(177, 139, 70, .35) !important;
+  box-shadow: 0 18px 50px rgba(95, 73, 35, .10) !important;
+}
+#back-to-leo h1,
+#back-to-leo h2,
+#back-to-leo h3,
+#back-to-leo p,
+#back-to-leo span,
+.back-to-leo h1,
+.back-to-leo h2,
+.back-to-leo h3,
+.back-to-leo p,
+.back-to-leo span,
+.backToLeo h1,
+.backToLeo h2,
+.backToLeo h3,
+.backToLeo p,
+.backToLeo span {
+  color: #5a4630 !important;
+}
+#back-to-leo a,
+.back-to-leo a,
+.backToLeo a {
+  color: #9a7435 !important;
+}
+#back-to-leo button,
+.back-to-leo button,
+.backToLeo button {
+  background: rgba(255,255,255,.72) !important;
+  color: #6b512b !important;
+  border: 1px solid rgba(177,139,70,.45) !important;
+}
+  </style>
+  <style id="leo-royal-typography">
+   /* LEO Royal Typography */
+:root{
+  --leo-royal-font: "Cormorant Garamond", "Bodoni 72", "Didot", "Times New Roman", serif;
+  --leo-body-font: "Cormorant Garamond", "Times New Roman", serif;
+  --leo-dark-text: #3b2a1c;
+}
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+
+body, body * {
+  font-family: var(--leo-body-font);
+}
+h1,h2,h3,h4,h5,h6,
+.logo, .brand, .nav-logo,
+.hero-title, .hero-subtitle,
+button, .btn,
+.section-title, .section-subtitle,
+.product-title, .price,
+.footer-title, .footer-text,
+.review-card, .review-card * {
+  font-family: var(--leo-royal-font);
+}
+
+/* Dark, readable text at the bottom of the page */
+footer, .footer, .site-footer,
+.bottom-section, .bottom-footer,
+.back-to-leo, #back-to-leo, .backToLeo {
+  color: var(--leo-dark-text) !important;
+}
+footer *, .footer *, .site-footer *,
+.bottom-section *, .bottom-footer *,
+.back-to-leo *, #back-to-leo *, .backToLeo * {
+  color: var(--leo-dark-text) !important;
+}
+
+/* Dark text inside review cards, including first and last cards */
+.review-card,
+.reviews-card,
+[data-review-card],
+.review-card *,
+.reviews-card *,
+[data-review-card] * {
+  color: var(--leo-dark-text) !important;
+}
+.review-card .stars,
+.reviews-card .stars,
+[data-review-card] .stars {
+  color: #9a7435 !important;
+}
+  </style>
+ </head>
+ <body>
+  <div aria-hidden="true" class="leo-search-backdrop" id="leoSearchBackdrop">
+  </div>
+  <nav class="navbar">
+   <a class="brand" href="index.html">
+    <img alt="LEO The Luxury Perfumes logo" class="brand-logo" src="leo-logo.png"/>
+    <span class="brand-wordmark">
+     LEO
+    </span>
+   </a>
+   <div class="nav-actions">
+    <button aria-label="Search" class="nav-icon" id="searchBtn">
+     <svg aria-hidden="true" class="search-glyph" viewbox="0 0 24 24">
+      <circle cx="11" cy="11" r="6.5">
+      </circle>
+      <path d="M16 16l5 5">
+      </path>
+     </svg>
+    </button>
+    <a aria-label="Shopping cart" class="nav-icon" href="cart.html">
+     🛒
+     <span class="cart-count">
+      0
+     </span>
+    </a>
+    <button aria-label="Login / Account" class="nav-icon user-login-btn" id="userLoginBtn">
+     <span aria-hidden="true" class="user-icon">
+     </span>
+    </button>
+    <button aria-expanded="false" aria-label="Open menu" class="nav-icon mobile-menu-btn" id="mobileMenuBtn">
+     <span aria-hidden="true" class="hamburger-icon">
+      <i>
+      </i>
+      <i>
+      </i>
+      <i>
+      </i>
+     </span>
+    </button>
+   </div>
+   <div class="nav-search" id="navSearch">
+    <input aria-label="Search LEO fragrances" id="searchInput" placeholder="Search LEO fragrances..."/>
+    <button aria-label="Close search" class="search-close" id="closeSearch">
+     &times;
+    </button>
+    <div class="search-results" id="searchResults">
+    </div>
+   </div>
+  </nav>
+  <aside aria-hidden="true" class="mobile-menu" id="mobileMenu">
+  </aside>
+  <div aria-hidden="true" class="menu-backdrop" id="menuBackdrop">
+  </div>
+  <main class="section container" style="padding-top:160px;min-height:80vh">
+   <div class="section-head">
+    <div class="tag">
+     Secure Checkout
+    </div>
+    <h2>
+     Complete Your Order.
+    </h2>
+    <p>
+     Your checkout stays inside the same LEO luxury experience.
+    </p>
+   </div>
+   <div id="checkoutGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <form class="card" id="checkoutForm">
+     <h3 style="margin-bottom:20px">
+      Delivery Details
+     </h3>
+     <input name="name" placeholder="Full Name" required="" style="width:100%;height:52px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#000;padding:0 15px;margin-bottom:12px"/>
+     <input name="email" placeholder="Email Address" required="" style="width:100%;height:52px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#000;padding:0 15px;margin-bottom:12px" type="email"/>
+     <input name="phone" placeholder="Phone Number" required="" style="width:100%;height:52px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#000;padding:0 15px;margin-bottom:12px"/>
+     <textarea name="address" placeholder="Delivery Address" required="" style="width:100%;height:110px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#000;padding:15px;margin-bottom:12px;resize:vertical"></textarea>
+     <select aria-label="State" id="state" name="state" required="" style="width:100%;height:52px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#000;padding:0 15px;margin-bottom:12px">
+      <option value="">
+       State will be filled automatically from pincode
+      </option>
+     </select>
+     <input id="pincode" maxlength="6" name="pincode" placeholder="Pincode" required="" style="width:100%;height:52px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:#000;padding:0 15px;margin-bottom:6px"/>
+     <div id="pincodeInfo" style="font-size:14px;margin-bottom:12px">
+     </div>
+     <label for="payment" style="display:block;font-size:12px;font-weight:700;letter-spacing:1.2px;color:#e4c7a2;margin:4px 0 8px">
+      PAYMENT METHOD
+     </label>
+     <select aria-label="Payment Method" id="payment" name="payment" style="width:100%;height:52px;border-radius:16px;border:1px solid rgba(196,139,71,.45);background:#fff;color:#111;padding:0 15px;margin-bottom:18px;font-weight:600">
+      <option value="UPI">
+       UPI
+      </option>
+     </select>
+     <button class="btn primary" style="width:100%" type="submit">
+      Place Order &rarr;
+     </button>
+    </form>
+    <div class="card" id="orderSummary">
+    </div>
+   </div>
+  </main>
+  <footer class="leo-footer">
+   <div class="container">
+    <div class="leo-footer-shell">
+     <div class="leo-footer-top">
+      <div class="leo-footer-brand-block">
+       <div class="leo-footer-logo-row">
+        <img alt="LEO The Luxury Perfumes" class="leo-footer-logo" src="leo-logo-gold.png"/>
+        <div>
+         <div class="footer-brand">
+          LEO
+         </div>
+         <div class="leo-footer-subtitle">
+          THE LUXURY PERFUMES
+         </div>
+        </div>
+       </div>
+       <p class="leo-footer-intro">
+        <strong>
+         Smell Luxury. Feel LEO.
+        </strong>
+        <br/>
+        LEO The Luxury Perfumes is more than a fragrance brand &mdash; it is an emotion. We create premium-quality inspired fragrances for people who want luxury, personality and lasting impressions at an affordable price.
+       </p>
+       <p class="leo-footer-intro">
+        Built on passion, perfection and purpose, every LEO fragrance is crafted to bring you a refined luxury experience with a wide variety of scents for every mood and occasion.
+       </p>
+      </div>
+      <div class="leo-footer-story">
+       <div class="footer-section-kicker">
+        ABOUT THE BRAND
+       </div>
+       <h3>
+        Passion. Perfection. Purpose.
+       </h3>
+       <p>
+        Our vision is to become one of India's most trusted and admired perfume brands, known for quality, honesty and a memorable luxury experience.
+       </p>
+       <p>
+        Our mission is to deliver high-quality inspired fragrances that everyone can enjoy without compromising on the feeling of luxury.
+       </p>
+       <div class="leo-footer-points">
+        <span>
+         ✦ Premium Quality
+        </span>
+        <span>
+         ✦ 250+ Inspired Fragrances
+        </span>
+        <span>
+         ✦ High Oil Concentration
+        </span>
+        <span>
+         ✦ Custom Blends Available
+        </span>
+       </div>
+      </div>
+     </div>
+     <div class="leo-footer-divider">
+     </div>
+     <div class="leo-footer-grid">
+      <div>
+       <h4>
+        WHY LEO
+       </h4>
+       <a href="index.html#about">
+        Premium Quality
+       </a>
+       <a href="index.html#collection">
+        Wide Variety
+       </a>
+       <a href="index.html#collection">
+        Long Lasting
+       </a>
+       <a href="index.html#reviews">
+        Customer Reviews
+       </a>
+      </div>
+      <div>
+       <h4>
+        EXPLORE
+       </h4>
+       <a href="index.html">
+        Home
+       </a>
+       <a href="index.html#about">
+        About Us
+       </a>
+       <a href="index.html#collection">
+        Collection
+       </a>
+       <a href="index.html#contact">
+        Contact Us
+       </a>
+      </div>
+      <div>
+       <h4>
+        GET IN TOUCH
+       </h4>
+       <a href="tel:+919011064786">
+        9011064786
+       </a>
+       <a href="tel:+919020176871">
+        9020176871
+       </a>
+       <a href="mailto:leotheluxuryperfumes@gmail.com">
+        leotheluxuryperfumes@gmail.com
+       </a>
+       <a href="https://www.instagram.com/leo.theluxuryperfumes/" rel="noopener" target="_blank">
+        @leo.theluxuryperfumes
+       </a>
+      </div>
+      <div>
+       <h4>
+        OUR LOCATION
+       </h4>
+       <p class="leo-footer-address">
+        Gopal Nagar 1st Bus Stop,
+        <br/>
+        Near IT Park,
+        <br/>
+        Nagpur, Maharashtra
+        <br/>
+        440022
+       </p>
+      </div>
+     </div>
+     <div class="leo-footer-highlight">
+      <span>
+       LEO
+      </span>
+      <p>
+       Luxury fragrances inspired by the world's most loved scent profiles &mdash; made to match your mood, style and presence.
+      </p>
+      <a class="back-to-leo" href="index.html">
+       <span class="back-arrow">
+        &larr;
+       </span>
+       <span>
+        <small>
+         RETURN TO
+        </small>
+        Back to LEO
+       </span>
+       <span class="back-arrow">
+        ✦
+       </span>
+      </a>
+     </div>
+     <div class="copyright leo-footer-bottom">
+      <span>
+       &copy; 2026 LEO The Luxury Perfumes.
+      </span>
+      <span>
+       Smell Luxury. Feel LEO.
+      </span>
+      <span>
+       Nagpur, Maharashtra &middot; 440022
+      </span>
+     </div>
+    </div>
+   </div>
+   <div aria-label="Legal and accessibility information" class="leo-legal-links">
+    <a href="privacy.html">
+     Privacy Policy
+    </a>
+    <a href="terms.html">
+     Terms &amp; Conditions
+    </a>
+    <a href="cookie-policy.html">
+     Cookie Policy
+    </a>
+    <a href="disclaimer.html">
+     Disclaimers
+    </a>
+    <a href="accessibility.html">
+     Accessibility
+    </a>
+    <a href="index.html#contact">
+     Contact
+    </a>
+   </div>
+  </footer>
+  <div class="toast">
+  </div>
+  <script src="common.js">
+  </script>
+  <script>
+   function renderSummary(){
+ const cart=getCart(), box=document.getElementById("orderSummary");
+ if(!cart.length){box.innerHTML='<h3>No items to checkout.</h3><p style="margin:15px 0;color:#8d8492">Add a fragrance first.</p><a class="btn primary" href="index.html#collection">Shop Collection</a>';return}
+ let total=0;
+ box.innerHTML='<h3 style="margin-bottom:20px">Order Summary</h3>'+cart.map(i=>{total+=i.price*i.qty;return `<div style="display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)"><span>${i.name} × ${i.qty}</span><strong>${money(i.price*i.qty)}</strong></div>`}).join("")+`<div style="display:flex;justify-content:space-between;margin-top:22px;font-size:20px"><strong>Total</strong><strong>${money(total)}</strong></div>`;
+}
+document.addEventListener("DOMContentLoaded",renderSummary);
+
+const phoneInput=document.querySelector('input[name="phone"]');
+phoneInput.setAttribute('pattern','^[6-9][0-9]{9}$');
+
+const pin=document.getElementById('pincode');
+const pinInfo=document.getElementById('pincodeInfo');
+const stateSelect=document.getElementById('state');
+let pincodeVerified=false;
+
+function resetPincodeState(){
+  pincodeVerified=false;
+  stateSelect.innerHTML='<option value="">State will be filled automatically from pincode</option>';
+  stateSelect.value='';
+}
+
+async function verifyPincode(){
+ const v=pin.value.trim();
+ resetPincodeState();
+ if(!/^\d{6}$/.test(v)){
+   pinInfo.innerHTML='<span style="color:#ff6b6b">Enter a valid 6-digit pincode</span>';
+   return false;
+ }
+ pinInfo.innerHTML='<span style="color:#8d8492">Checking pincode…</span>';
+ try{
+  const r=await fetch('https://api.postalpincode.in/pincode/'+encodeURIComponent(v));
+  if(!r.ok) throw new Error('Pincode service unavailable');
+  const d=await r.json();
+  const offices=d && d[0] && d[0].Status==='Success' ? d[0].PostOffice : null;
+  if(!offices || !offices.length){
+    pinInfo.innerHTML='<span style="color:#ff6b6b">Pincode not found. Please check the pincode.</span>';
+    return false;
+  }
+  const po=offices[0];
+  const state=po.State || '';
+  const district=po.District || '';
+  const place=po.Name || po.Block || district;
+  stateSelect.innerHTML='<option value="'+state.replace(/"/g,'&quot;')+'">'+state+'</option>';
+  stateSelect.value=state;
+  pincodeVerified=true;
+  pinInfo.innerHTML='<span style="color:#8bc34a">✓ '+place+', '+district+', '+state+'</span>';
+  return true;
+ }catch(e){
+  pinInfo.innerHTML='<span style="color:#ff6b6b">Could not verify the pincode. Please check your internet connection and try again.</span>';
+  return false;
+ }
+}
+
+pin.addEventListener('input', ()=>{
+  pin.value=pin.value.replace(/\D/g,'').slice(0,6);
+  resetPincodeState();
+  pinInfo.innerHTML='';
+  if(pin.value.length===6) verifyPincode();
+});
+pin.addEventListener('blur', verifyPincode);
+
+
+document.getElementById("checkoutForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ if(!getCart().length){toast("Your cart is empty");return}
+ const ph=phoneInput.value.trim(); if(!/^[6-9][0-9]{9}$/.test(ph)){toast("Enter a valid 10-digit mobile number");return}
+ if(!/^\d{6}$/.test(pin.value.trim()) || !pincodeVerified || !stateSelect.value){toast("Please enter a valid pincode and wait for the state to be verified");return}
+ localStorage.removeItem(CART_KEY);
+ document.getElementById("checkoutGrid").innerHTML='<div class="card" style="grid-column:1/-1;text-align:center;padding:70px 25px"><div class="icon" style="margin:0 auto 25px">✓</div><h2 style="font:55px Georgia,serif;margin-bottom:15px">Order Placed.</h2><p style="color:#918899;line-height:1.8;max-width:550px;margin:auto">Thank you for choosing LEO. Your fragrance order has been received successfully.</p><a class="btn primary" style="margin-top:28px" href="index.html">Return to LEO →</a></div>';
+ updateCartCount();
+});
+  </script>
+  <script>
+   (function () {
+  function keepReviewCardsOnPage() {
+    document.querySelectorAll('.review-card, .reviews-card, [data-review-card]').forEach(function(card){
+      card.addEventListener('click', function(e){
+        var link=e.target.closest('a');
+        if(link && (link.getAttribute('href')||'').match(/^#(?:reviews?|review)$/i)){
+          e.preventDefault();
+        }
+      });
+    });
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', keepReviewCardsOnPage);
+  else keepReviewCardsOnPage();
+})();
+  </script>
+  <script src="legal.js">
+  </script>
+ </body>
+</html>
